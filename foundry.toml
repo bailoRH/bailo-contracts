@@ -1,0 +1,31 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+solc = "0.8.28"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+remappings = ["forge-std/=lib/forge-std/src/"]
+
+[fuzz]
+runs = 512
+
+[invariant]
+runs = 64
+depth = 128
+fail_on_revert = false
+
+[fmt]
+line_length = 120
+tab_width = 4
+
+# Robinhood Chain, id 4663. The fork tests need an archive endpoint in RH_RPC_URL.
+[rpc_endpoints]
+robinhood = "${RH_RPC_URL}"
+
+[lint]
+lint_on_build = false
